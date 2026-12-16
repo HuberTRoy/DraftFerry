@@ -45,6 +45,17 @@ const probes = {
       page => role('heading', 'Posts')(page).or(role('link', 'Posts')(page)),
     ], { authOrigins: ['https://substack.com'] });
   },
+  learnblockchain: () => fixed('https://learnblockchain.cn/article/create', /^\/article\/create\/?$/, [
+    css('nav [data-site-nav-user-menu-trigger]'),
+    css('input#title'),
+    css('.bytemd-editor .CodeMirror'),
+    role('button', '发布文章'),
+  ], { signedOut: role('link', '登录') }),
+  teletype: () => fixed('https://teletype.in/', /^\/$/, [
+    css('a[href^="https://teletype.in/@"][href$="/editor"]'),
+    role('button', /^@[\w.-]+$/),
+  ], { signedOut: page => role('link', /^(Sign in|Log in)$/i)(page)
+    .or(role('button', /^(Sign in|Log in)$/i)(page)) }),
   tumblr: () => fixed('https://www.tumblr.com/dashboard', /^\/dashboard(?:\/|$)/, [
     css('button[aria-label="Text"]'),
   ]),

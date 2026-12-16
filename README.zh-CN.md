@@ -5,7 +5,7 @@
 [![Markdown 源文件](https://img.shields.io/badge/Markdown-Source-222222?logo=markdown)](#工作原理)
 [![Node.js 22 或更新版本](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs)](#安装)
 [![通过 CDP 发布](https://img.shields.io/badge/Browser-CDP-4F46E5)](#配置)
-[![支持 10 个发布平台](https://img.shields.io/badge/Platforms-10-2563EB)](#支持的平台)
+[![支持 12 个发布平台](https://img.shields.io/badge/Platforms-12-2563EB)](#支持的平台)
 [![只读会话检查](https://img.shields.io/badge/Sessions-Read--Only%20Checks-0F766E)](#命令)
 [![GPL-3.0 许可证](https://img.shields.io/badge/License-GPL--3.0-2563EB)](LICENSE)
 
@@ -13,7 +13,7 @@
 
 ![DraftFerry 封面](cover.png)
 
-DraftFerry 是一款开源免费的多平台发布 Skill，适合在多个渠道分享同一篇文章的创作者、开发者和团队。提供一份 Markdown 文件，就可以从十个平台里挑选发布目标。你可以把全文发到 Medium、DEV.to 或 Substack，也可以把文章链接配上短帖，分享到 X、Bluesky 或 Mastodon。
+DraftFerry 是一款开源免费的多平台发布 Skill，适合在多个渠道分享同一篇文章的创作者、开发者和团队。提供一份 Markdown 文件，就可以从十二个平台里挑选发布目标。你可以把全文发到 Medium、DEV.to 或 Substack，也可以把文章链接配上短帖，分享到 X、Bluesky 或 Mastodon。
 
 DraftFerry 会检查已配置的平台是否需要登录或人工验证，并按各平台的编辑器准备内容。在支持的平台上，你可以先查看草稿或预览。你发出发布指令后，它会核验公开链接，方便你查看各平台的发布结果。浏览器平台通过 CDP 复用现有登录会话，DEV.to 使用你的 API Key。
 
@@ -42,7 +42,7 @@ DraftFerry 会检查已配置的平台是否需要登录或人工验证，并按
 
 ## 功能特性
 
-- **一份原文，十个平台。** 同一份 Markdown 可以用于文章平台和社交平台。可以先配置一个目的地，以后逐个添加。
+- **一份原文，十二个平台。** 同一份 Markdown 可以用于文章平台和社交平台。可以先配置一个目的地，以后逐个添加。
 - **草稿和预览。** 根据平台能力保存草稿、填入预览编辑器或在本地生成待发布内容。
 - **只读会话检查。** 查看已保存的平台是否需要重新登录或人工验证，也能区分 CDP 连接异常和 DEV.to API Key 被拒绝。
 - **仅网页发布。** Substack 和 beehiiv 的发布流程会公开网页文章，不发送订阅邮件。
@@ -62,6 +62,8 @@ DraftFerry 会检查已配置的平台是否需要登录或人工验证，并按
 | [Blogger](skills/draftferry/platforms/draftferry-blogger/SKILL.md)   | `blogger`  | CDP      | 保存富文本草稿并发布                             |
 | [beehiiv](skills/draftferry/platforms/draftferry-beehiiv/SKILL.md)   | `beehiiv`  | CDP      | 保存富文本草稿或仅发布到网页                     |
 | [Hashnode](skills/draftferry/platforms/draftferry-hashnode/SKILL.md) | `hashnode` | CDP      | 在已有刊物中从 Markdown 保存草稿并发布           |
+| [Teletype](skills/draftferry/platforms/draftferry-teletype/SKILL.md) | `teletype` | CDP      | 通过 Markdown 保存草稿并发布文章 |
+| [登链社区](skills/draftferry/platforms/draftferry-learnblockchain/SKILL.md) | `learnblockchain` | CDP      | 准备并发布中文 Markdown 文章 |
 
 ## 安装
 

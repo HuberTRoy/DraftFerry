@@ -1,8 +1,9 @@
 import { parseArgs } from 'node:util';
 import { articleHtml, readArticle } from './article.mjs';
 
-export async function sourceForPublisher() {
+export async function sourceForPublisher(extraOptions = {}) {
   const { values } = parseArgs({ options: {
+    ...extraOptions,
     input: { type: 'string' },
     title: { type: 'string' },
     'canonical-url': { type: 'string' },

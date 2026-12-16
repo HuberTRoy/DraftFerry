@@ -128,3 +128,23 @@ test('Hashnode detects a logged-in homepage with a collapsed sidebar and a signe
     url, shown: ['link:Start your blog, free', 'a[href="/login"]'],
   }), probe), { status: 'logged_out', reason: 'sign_in_required' });
 });
+
+test('Teletype requires both the editor link and the account menu', async () => {
+  const { probe, endpoint } = configuration('teletype', { ...env, DRAFTFERRY_TELETYPE_CDP_URL: 'wss://example.org' });
+  assert.equal(endpoint, 'wss://example.org');
+  const link = 'a[href^="https://teletype.in/@"][href$="/editor"]';
+  const check = (...shown) => inspect(fakePage({ url: probe.href, shown }), probe);
+  assert.equal(await check(link), undefined);
+  assert.equal((await check(link, 'button:@example')).status, 'logged_in');
+  assert.equal((await check('button:Log in')).status, 'logged_out');
+});
+
+test('登链社区 requires an authenticated menu and the Markdown composer', async () => {
+  const { probe } = configuration('learnblockchain', env);
+  const shown = ['input#title', '.bytemd-editor .CodeMirror', 'button:发布文章'];
+  const check = () => inspect(fakePage({ url: probe.href, shown }), probe);
+  assert.equal(await check(), undefined);
+  shown.push('nav [data-site-nav-user-menu-trigger]');
+  assert.equal((await check()).status, 'logged_in');
+  assert.equal((await inspect(fakePage({ url: 'https://learnblockchain.cn/login' }), probe)).status, 'logged_out');
+});

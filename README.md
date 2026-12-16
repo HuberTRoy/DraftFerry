@@ -5,7 +5,7 @@
 [![Markdown source](https://img.shields.io/badge/Markdown-Source-222222?logo=markdown)](#how-it-works)
 [![Node.js 22 or later](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs)](#install)
 [![Browser publishing via CDP](https://img.shields.io/badge/Browser-CDP-4F46E5)](#configuration)
-[![10 publishing platforms](https://img.shields.io/badge/Platforms-10-2563EB)](#supported-platforms)
+[![12 publishing platforms](https://img.shields.io/badge/Platforms-12-2563EB)](#supported-platforms)
 [![Session checks](https://img.shields.io/badge/Sessions-Read--Only%20Checks-0F766E)](#commands)
 [![GPL-3.0 license](https://img.shields.io/badge/License-GPL--3.0-2563EB)](LICENSE)
 
@@ -13,7 +13,7 @@
 
 ![DraftFerry cover](cover.png)
 
-DraftFerry is a free, open-source publishing skill for writers, developers, and teams that share the same article across multiple channels. Give it a Markdown file and choose from ten destinations. Publish the full article to places like Medium, DEV.to, or Substack, and share a short post with the article link on X, Bluesky, or Mastodon.
+DraftFerry is a free, open-source publishing skill for writers, developers, and teams that share the same article across multiple channels. Give it a Markdown file and choose from twelve destinations. Publish the full article to places like Medium, DEV.to, or Substack, and share a short post with the article link on X, Bluesky, or Mastodon.
 
 DraftFerry checks your saved destinations for sign-in or manual verification, prepares the content for each platform, and lets you review a draft or preview where supported. When you ask it to publish, it checks the resulting public links so you can see where each post went live. Browser-based publishing uses your existing sessions through CDP, and DEV.to uses your API key.
 
@@ -42,7 +42,7 @@ Platform requests go from the configured browser or local scripts directly to th
 
 ## Features
 
-- **One source, ten destinations.** Reuse the same Markdown file across article publishers and social platforms. Configure any subset and add destinations later.
+- **One source, twelve destinations.** Reuse the same Markdown file across article publishers and social platforms. Configure any subset and add destinations later.
 - **Drafts and previews.** Inspect the output before publishing. Depending on the platform, the publisher can save a draft, fill a preview editor, or prepare a local payload.
 - **Read-only session checks.** Check saved accounts without publishing. The result tells you when a browser needs sign-in or manual verification, when CDP is unreachable, or when the DEV.to API Key is rejected.
 - **Website-only delivery.** The Substack and beehiiv publishing workflows publish to the web without sending a newsletter email.
@@ -62,6 +62,8 @@ Platform requests go from the configured browser or local scripts directly to th
 | [Blogger](skills/draftferry/platforms/draftferry-blogger/SKILL.md)   | `blogger`  | CDP        | Rich-text draft and publication                           |
 | [beehiiv](skills/draftferry/platforms/draftferry-beehiiv/SKILL.md)   | `beehiiv`  | CDP        | Rich-text draft and web-only publication                  |
 | [Hashnode](skills/draftferry/platforms/draftferry-hashnode/SKILL.md) | `hashnode` | CDP        | Markdown draft and publication to an existing publication |
+| [Teletype](skills/draftferry/platforms/draftferry-teletype/SKILL.md) | `teletype` | CDP        | Save a Markdown draft or publish to a Teletype blog |
+| [登链社区](skills/draftferry/platforms/draftferry-learnblockchain/SKILL.md) | `learnblockchain` | CDP        | Prepare and publish Chinese Markdown articles |
 
 ## Install
 

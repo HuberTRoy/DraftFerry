@@ -41,5 +41,7 @@ Save public setup preferences in the DraftFerry directory's ignored `.draftferry
 | Blogger | `blog`, `blogUrl` | `--blog` for the numeric blog ID, `--blog-url` for the public root |
 | beehiiv | `blog`, `blogUrl` | `--blog` for the publication subdomain, `--blog-url` for the public root |
 | Hashnode | `origin`, optional `dashboard` | `--origin`, `--dashboard` |
+| Teletype | `account` | `--account` |
+| 登链社区 | `account` | `--account` |
 
 The setup check uses the saved Mastodon and Substack origins and Blogger blog ID when checking those targets. During distribution, pass saved target values to the publisher as defaults. A target named in a specific request takes precedence. An authenticated browser does not by itself confirm the selected account or write access.

@@ -67,7 +67,7 @@ const normalize = text => text.replace(/[\s\u200b\ufeff]/g, '');
 async function richEditorMatches(editor, expected) {
   const observed = await editor.evaluate(outer => ({
     text: outer.textContent.replace(/[\s\u200b\ufeff]/g, ''),
-    links: [...outer.querySelectorAll('a')].map(a => ({ href: a.href, label: a.textContent.trim() })),
+    links: [...outer.querySelectorAll('a[href]')].map(a => ({ href: a.href, label: a.textContent.trim() })),
     structure: [...outer.querySelectorAll('h1,h2,h3,h4,h5,h6,li,strong,b,em,i,pre,code,blockquote,table')].map(e => ({
       tag: ({ B:'STRONG', I:'EM' })[e.tagName] || e.tagName,
       text: e.textContent.replace(/[\s\u200b\ufeff]/g, ''),
@@ -87,7 +87,7 @@ export async function assertRichEditor(editor, expected) {
   throw new Error('The editor changed the article text, links, or structure.');
 }
 
-export async function pasteArticle(page, title, editor, article) {
+export async function pasteArticle(page, title, editor, article, verify = assertRichEditor) {
   await title.waitFor();
   await editor.waitFor();
   if ((await fieldValue(title)).trim() || normalize(await editor.innerText())) {
@@ -103,7 +103,7 @@ export async function pasteArticle(page, title, editor, article) {
     element.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: data }));
   }, expected.html);
   if ((await fieldValue(title)).trim() !== article.title) throw new Error('The editor changed the title.');
-  await assertRichEditor(editor, expected);
+  await verify(editor, expected);
   return expected;
 }
 
